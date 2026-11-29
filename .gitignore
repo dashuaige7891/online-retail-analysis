@@ -1,0 +1,22 @@
+# data
+data/raw/
+data/retail.db
+*.db
+*.xlsx
+!report/analysis_summary.xlsx
+*.zip
+*.csv
+!data/processed/*.csv
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
