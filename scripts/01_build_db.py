@@ -11,6 +11,12 @@ DB = os.path.join(BASE, "data/retail.db")
 PROCESSED = os.path.join(BASE, "data/processed")
 os.makedirs(PROCESSED, exist_ok=True)
 
+if not os.path.exists(RAW):
+    raise SystemExit(
+        f"未找到原始数据：{RAW}\n"
+        "请先准备 online_retail_ii_combined.csv 并放入 data/raw/ 后再运行本脚本。"
+    )
+
 print("reading raw csv ...")
 df = pd.read_csv(RAW, encoding="utf-8-sig")
 df.columns = [

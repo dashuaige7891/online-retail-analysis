@@ -16,6 +16,12 @@ DB = os.path.join(BASE, "data/retail.db")
 OUT = os.path.join(BASE, "docs/images")
 os.makedirs(OUT, exist_ok=True)
 
+if not os.path.exists(DB):
+    raise SystemExit(
+        f"未找到数据库：{DB}\n"
+        "请先运行 scripts/01_build_db.py 生成数据库。"
+    )
+
 FONT_PATHS = [
     "/mnt/c/Windows/Fonts/simhei.ttf",
     "C:/Windows/Fonts/simhei.ttf",
@@ -41,7 +47,11 @@ GRAY = "#A5A5A5"
 LIGHT = "#D9E2F3"
 
 conn = sqlite3.connect(DB)
-q = lambda sql: pd.read_sql_query(sql, conn)
+
+
+def q(sql):
+    return pd.read_sql_query(sql, conn)
+
 
 money = FuncFormatter(lambda x, _: f"{x/10000:.0f}万")
 

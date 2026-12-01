@@ -12,6 +12,12 @@ BASE = Path(__file__).resolve().parent.parent
 DB = BASE / "data" / "retail.db"
 OUT = BASE / "report" / "analysis_summary.xlsx"
 
+if not DB.exists():
+    raise SystemExit(
+        f"未找到数据库：{DB}\n"
+        "请先运行 scripts/01_build_db.py 生成数据库。"
+    )
+
 FONT = "微软雅黑"
 NAVY = "1F3864"
 BLUE = "2E86AB"

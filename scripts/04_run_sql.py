@@ -9,7 +9,14 @@ import pandas as pd
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SQL_PATH = os.path.join(BASE, "sql/analysis.sql")
 OUT = os.path.join(BASE, "report/sql_results.md")
+DB = os.path.join(BASE, "data/retail.db")
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
+
+if not os.path.exists(DB):
+    raise SystemExit(
+        f"未找到数据库：{DB}\n"
+        "请先运行 scripts/01_build_db.py 生成数据库。"
+    )
 
 with open(SQL_PATH, encoding="utf-8") as f:
     content = f.read()
@@ -20,7 +27,7 @@ matches = list(marker.finditer(content))
 if not matches:
     raise SystemExit("no query markers found in analysis.sql")
 
-conn = sqlite3.connect(os.path.join(BASE, "data/retail.db"))
+conn = sqlite3.connect(DB)
 
 
 def to_md(df):
